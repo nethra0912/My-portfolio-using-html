@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nethra S — AI &amp; Data Science Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBFAF7;
+    --paper-dim:#F3F1EA;
+    --ink:#1B1A3A;
+    --ink-soft:#38365f;
+    --muted:#6B6E82;
+    --line:#DEDBCF;
+    --accent:#B8862F;
+    --accent-soft:#E7D3AC;
+    --teal:#2F6F62;
+    --radius:2px;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--accent-soft); color:var(--ink); }
+
+  h1,h2,h3,h4{ font-family:'Fraunces', serif; font-weight:600; color:var(--ink); letter-spacing:-0.01em; }
+  a{ color:inherit; text-decoration:none; }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px; height:1px;
+    background:var(--accent);
+    display:inline-block;
+  }
+
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 32px; }
+  section{ padding:120px 0; position:relative; }
+  .divider{ height:1px; background:var(--line); max-width:var(--maxw); margin:0 auto; }
+
+  /* NAV */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(251,250,247,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease, box-shadow .3s ease;
+  }
+  nav.scrolled{ border-bottom-color:var(--line); box-shadow:0 1px 24px rgba(27,26,58,0.04); }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:20px 32px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{
+    font-family:'Fraunces', serif; font-weight:600; font-size:19px; color:var(--ink);
+  }
+  .logo span{ color:var(--accent); }
+  .nav-links{ display:flex; gap:34px; list-style:none; }
+  .nav-links a{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--muted); transition:color .2s ease; position:relative;
+  }
+  .nav-links a:hover{ color:var(--ink); }
+  .nav-cta{
+    font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.06em;
+    text-transform:uppercase; color:var(--paper); background:var(--ink);
+    padding:9px 16px; border-radius:var(--radius); transition:background .2s ease;
+  }
+  .nav-cta:hover{ background:var(--accent); }
+  .nav-toggle{ display:none; }
+
+  /* HERO */
+  .hero{
+    min-height:100vh;
+    display:flex; align-items:center;
+    padding-top:100px;
+    position:relative;
+    overflow:hidden;
+  }
+  #constellation{ position:absolute; inset:0; z-index:0; opacity:0.55; }
+  .hero-inner{ position:relative; z-index:1; max-width:var(--maxw); margin:0 auto; padding:0 32px; width:100%; }
+  .hero-kicker{
+    font-family:'JetBrains Mono', monospace; font-size:12.5px; letter-spacing:0.2em;
+    text-transform:uppercase; color:var(--accent); margin-bottom:26px;
+    display:flex; align-items:center; gap:12px;
+  }
+  .hero-kicker .dot{ width:7px; height:7px; border-radius:50%; background:var(--accent); }
+  .hero h1{
+    font-size:clamp(48px, 7vw, 92px);
+    line-height:0.98;
+    font-weight:600;
+    max-width:900px;
+    letter-spacing:-0.02em;
+  }
+  .hero h1 em{ font-style:italic; font-weight:400; color:var(--ink-soft); }
+  .hero-sub{
+    max-width:560px; margin-top:28px; font-size:18px; color:var(--muted); line-height:1.7;
+  }
+  .hero-loc{
+    margin-top:10px; font-family:'JetBrains Mono', monospace; font-size:12.5px; color:var(--muted); letter-spacing:.03em;
+  }
+  .hero-actions{ display:flex; gap:16px; margin-top:44px; flex-wrap:wrap; }
+  .btn{
+    font-family:'JetBrains Mono', monospace; font-size:12px; letter-spacing:0.06em;
+    text-transform:uppercase; padding:15px 28px; border-radius:var(--radius);
+    display:inline-flex; align-items:center; gap:10px; transition:all .25s ease; border:1px solid var(--ink);
+  }
+  .btn-solid{ background:var(--ink); color:var(--paper); }
+  .btn-solid:hover{ background:var(--accent); border-color:var(--accent); transform:translateY(-2px); }
+  .btn-outline{ background:transparent; color:var(--ink); }
+  .btn-outline:hover{ background:var(--ink); color:var(--paper); transform:translateY(-2px); }
+
+  .scroll-cue{
+    position:absolute; bottom:40px; left:32px; display:flex; align-items:center; gap:12px;
+    font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:0.15em;
+    text-transform:uppercase; color:var(--muted);
+  }
+  .scroll-cue .line{ width:1px; height:38px; background:var(--line); position:relative; overflow:hidden; }
+  .scroll-cue .line::after{
+    content:""; position:absolute; top:-40%; left:0; width:100%; height:40%;
+    background:var(--accent); animation:scrollline 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollline{ 0%{ top:-40%; } 100%{ top:100%; } }
+
+  /* SECTION HEADS */
+  .sec-head{ display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:60px; gap:24px; flex-wrap:wrap; }
+  .sec-head h2{ font-size:clamp(30px,4vw,44px); }
+  .sec-head p{ color:var(--muted); max-width:360px; font-size:15px; }
+
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ABOUT */
+  .about-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:70px; align-items:start; }
+  .about-text p{ font-size:17px; color:var(--ink-soft); margin-bottom:20px; max-width:520px; }
+  .about-text p.lead{ font-size:20px; color:var(--ink); font-family:'Fraunces', serif; font-weight:400; line-height:1.5; }
+  .info-list{ list-style:none; border-top:1px solid var(--line); }
+  .info-list li{
+    display:flex; justify-content:space-between; padding:16px 0; border-bottom:1px solid var(--line);
+    font-size:14px;
+  }
+  .info-list li span:first-child{ font-family:'JetBrains Mono', monospace; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; font-size:11px; padding-top:2px;}
+  .info-list li span:last-child{ text-align:right; max-width:280px; color:var(--ink); }
+
+  /* SKILLS */
+  .skills-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+  .skill-card{ background:var(--paper); padding:34px 30px; transition:background .25s ease; }
+  .skill-card:hover{ background:var(--paper-dim); }
+  .skill-card .num{ font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--accent); letter-spacing:.1em; }
+  .skill-card h3{ font-size:19px; margin:14px 0 10px; font-weight:600; }
+  .skill-card p{ color:var(--muted); font-size:13.5px; line-height:1.65; }
+
+  /* EDUCATION TIMELINE */
+  .edu-card{
+    border:1px solid var(--line); padding:44px; display:grid; grid-template-columns:auto 1fr auto; gap:36px; align-items:center;
+    background:var(--paper-dim);
+  }
+  .edu-cgpa{
+    font-family:'Fraunces', serif; font-size:52px; font-weight:600; color:var(--accent); line-height:1;
+  }
+  .edu-cgpa span{ display:block; font-family:'JetBrains Mono', monospace; font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.1em; margin-top:8px; font-weight:400; }
+  .edu-mid h3{ font-size:22px; margin-bottom:8px; }
+  .edu-mid p{ color:var(--muted); font-size:14.5px; }
+  .edu-year{ font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--ink); border:1px solid var(--ink); padding:8px 14px; white-space:nowrap;}
+
+  /* CERTIFICATIONS */
+  .cert-list{ border-top:1px solid var(--line); }
+  .cert-row{
+    display:grid; grid-template-columns:40px 1fr auto; gap:20px; align-items:center;
+    padding:20px 0; border-bottom:1px solid var(--line); transition:padding-left .25s ease;
+  }
+  .cert-row:hover{ padding-left:10px; }
+  .cert-row .idx{ font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--accent); }
+  .cert-row .name{ font-size:15.5px; color:var(--ink); }
+  .cert-row .issuer{ font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; text-align:right; }
+  .cert-note{
+    margin-top:36px; padding:26px 30px; border:1px dashed var(--accent); background:rgba(184,134,47,0.06);
+    font-size:14px; color:var(--ink-soft); display:flex; gap:16px; align-items:flex-start;
+  }
+  .cert-note strong{ color:var(--accent); font-family:'JetBrains Mono', monospace; font-size:20px; }
+
+  /* PROJECTS */
+  .proj-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); }
+  .proj-card{ background:var(--paper); padding:38px; display:flex; flex-direction:column; justify-content:space-between; min-height:220px; transition:background .25s ease; }
+  .proj-card:hover{ background:var(--paper-dim); }
+  .proj-top .lang{ font-family:'JetBrains Mono', monospace; font-size:10.5px; color:var(--teal); text-transform:uppercase; letter-spacing:.08em; }
+  .proj-card h3{ font-size:20px; margin:12px 0 12px; }
+  .proj-card p{ color:var(--muted); font-size:14px; line-height:1.65; }
+  .proj-link{
+    margin-top:22px; font-family:'JetBrains Mono', monospace; font-size:11.5px; letter-spacing:.06em;
+    text-transform:uppercase; display:inline-flex; align-items:center; gap:8px; color:var(--ink);
+    border-bottom:1px solid var(--ink); width:fit-content; padding-bottom:2px;
+  }
+  .proj-card:hover .proj-link{ color:var(--accent); border-color:var(--accent); }
+  .proj-more{ text-align:center; margin-top:50px; }
+
+  /* CONTACT */
+  .contact{ background:var(--ink); color:var(--paper); border-radius:var(--radius); }
+  .contact .wrap{ padding:100px 32px; }
+  .contact h2{ color:var(--paper); font-size:clamp(34px,5vw,58px); max-width:700px; }
+  .contact p{ color:#B9B7D4; max-width:480px; margin-top:20px; font-size:16px; }
+  .contact-grid{ display:flex; gap:60px; margin-top:56px; flex-wrap:wrap; }
+  .contact-item{ display:flex; flex-direction:column; gap:8px; }
+  .contact-item .label{ font-family:'JetBrains Mono', monospace; font-size:10.5px; color:var(--accent-soft); text-transform:uppercase; letter-spacing:.1em; }
+  .contact-item a{ font-size:16px; color:var(--paper); border-bottom:1px solid rgba(251,250,247,0.25); padding-bottom:3px; transition:border-color .2s ease, color .2s ease; }
+  .contact-item a:hover{ border-color:var(--accent); color:var(--accent-soft); }
+
+  footer{ padding:40px 0; }
+  footer .wrap{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+  footer p{ font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--muted); letter-spacing:.04em; }
+
+  @media (max-width: 860px){
+    .nav-links{ display:none; }
+    section{ padding:80px 0; }
+    .about-grid{ grid-template-columns:1fr; gap:40px; }
+    .skills-grid{ grid-template-columns:1fr; }
+    .proj-grid{ grid-template-columns:1fr; }
+    .edu-card{ grid-template-columns:1fr; text-align:left; gap:20px; }
+    .cert-row{ grid-template-columns:30px 1fr; }
+    .cert-row .issuer{ grid-column:2; text-align:left; margin-top:4px; }
+    .contact-grid{ gap:32px; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <div class="logo">Nethra<span>.</span>S</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#projects">Projects</a></li>
+    </ul>
+    <a class="nav-cta" href="#contact">Get in touch</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <svg id="constellation" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice"></svg>
+  <div class="hero-inner">
+    <div class="hero-kicker"><span class="dot"></span>AI &amp; Data Science Undergraduate</div>
+    <h1>Nethra S — building with<br><em>data, design &amp; code.</em></h1>
+    <p class="hero-sub">Second-year AI &amp; Data Science engineering student turning ideas into practical, data-driven products — across machine learning, cloud, and full-stack web development.</p>
+    <p class="hero-loc">Nanganallur, Chennai, India</p>
+    <div class="hero-actions">
+      <a href="#" class="btn btn-solid" id="resumeBtn">↓ Download Résumé</a>
+      <a href="#projects" class="btn btn-outline">View Projects</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><div class="line"></div>Scroll</div>
+</header>
+
+<section id="about">
+  <div class="wrap reveal">
+    <div class="eyebrow">About</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="lead">I'm an AI and Data Science undergraduate passionate about AI, data-driven technologies, and full-stack web development.</p>
+        <p>I enjoy transforming ideas into practical, innovative solutions — whether that's a machine learning model, a cloud-backed application, or a clean, usable interface — while continuously expanding my technical skills.</p>
+        <p>Currently in my second year, based in Nanganallur, Chennai, and building a portfolio that spans Python and Java development, UI/UX design, and applied cloud skills on Microsoft Azure.</p>
+      </div>
+      <ul class="info-list">
+        <li><span>Based in</span><span>Nanganallur, Chennai</span></li>
+        <li><span>Program</span><span>B.Tech, AI &amp; Data Science</span></li>
+        <li><span>Year</span><span>2nd Year</span></li>
+        <li><span>Focus</span><span>AI / ML, Full-Stack Web, UI/UX</span></li>
+        <li><span>Email</span><span>nethra.s091207@gmail.com</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="skills">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Skills &amp; Tools</div>
+        <h2>What I work with</h2>
+      </div>
+      <p>A working toolkit spanning core programming, applied machine learning, cloud, and design.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card"><div class="num">01</div><h3>Languages</h3><p>Python, Java — core programming and problem solving.</p></div>
+      <div class="skill-card"><div class="num">02</div><h3>AI &amp; ML</h3><p>Machine learning fundamentals and applied, data-driven approaches to building solutions.</p></div>
+      <div class="skill-card"><div class="num">03</div><h3>Cloud</h3><p>Microsoft Azure — secure storage and Power Apps, backed by Microsoft Applied Skills credentials.</p></div>
+      <div class="skill-card"><div class="num">04</div><h3>UI / UX</h3><p>Figma-based design thinking, wireframing, and interactive prototyping.</p></div>
+      <div class="skill-card"><div class="num">05</div><h3>Web Technology</h3><p>Responsive, front-end web development grounded in modern web standards.</p></div>
+      <div class="skill-card"><div class="num">06</div><h3>Dev Tools</h3><p>VS Code, Git &amp; GitHub, and Claude Code for AI-assisted development workflows.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="education">
+  <div class="wrap reveal">
+    <div class="eyebrow">Education</div>
+    <div class="edu-card">
+      <div class="edu-cgpa">8.3<span>CGPA</span></div>
+      <div class="edu-mid">
+        <h3>B.Tech, Artificial Intelligence and Data Science</h3>
+        <p>Prince Dr. K Vasudevan College of Engineering and Technology</p>
+      </div>
+      <div class="edu-year">In Progress · Year 2</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="certifications">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Certifications</div>
+        <h2>Continuous learning</h2>
+      </div>
+      <p>Selected credentials across web development, cloud, programming, and communication.</p>
+    </div>
+    <div class="cert-list">
+      <div class="cert-row"><span class="idx">01</span><span class="name">Responsive Web Design</span><span class="issuer">freeCodeCamp</span></div>
+      <div class="cert-row"><span class="idx">02</span><span class="name">Legacy Responsive Web Design V8</span><span class="issuer">freeCodeCamp</span></div>
+      <div class="cert-row"><span class="idx">03</span><span class="name">Secure Storage for Azure Files &amp; Blob Storage</span><span class="issuer">Microsoft Applied Skills</span></div>
+      <div class="cert-row"><span class="idx">04</span><span class="name">Create &amp; Manage Canvas Apps with Power Apps</span><span class="issuer">Microsoft Applied Skills</span></div>
+      <div class="cert-row"><span class="idx">05</span><span class="name">Java — Mastering the Fundamentals</span><span class="issuer">Scaler Topics</span></div>
+      <div class="cert-row"><span class="idx">06</span><span class="name">JavaScript — Unlocking the Power of JavaScript</span><span class="issuer">Scaler Topics</span></div>
+      <div class="cert-row"><span class="idx">07</span><span class="name">Digital Skills: User Experience</span><span class="issuer">Accenture / FutureLearn</span></div>
+      <div class="cert-row"><span class="idx">08</span><span class="name">Communication Skills</span><span class="issuer">TCS iON</span></div>
+      <div class="cert-row"><span class="idx">09</span><span class="name">Basics of Python</span><span class="issuer">Infosys Springboard</span></div>
+      <div class="cert-row"><span class="idx">10</span><span class="name">Java Programming Fundamentals</span><span class="issuer">Infosys Springboard</span></div>
+    </div>
+    <div class="cert-note">
+      <strong>+7</strong>
+      <div>Nethra also holds 7 additional certifications from Anthropic — covering Claude Code, Model Context Protocol, Claude with Amazon Bedrock, AI Fluency, and agent skills — bringing the total to <strong style="color:var(--ink); font-family:inherit; font-size:14px;">17 certificates</strong>. The complete set is available on request.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="projects">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Projects</div>
+        <h2>Selected work</h2>
+      </div>
+      <p>Python-driven builds exploring logic, data handling, and interactive gameplay.</p>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card">
+        <div class="proj-top"><span class="lang">Python</span><h3>Odd One Out Game</h3><p>Console-based game challenging users to identify the item that doesn't belong in a group, with multi-round input handling and scoring.</p></div>
+        <a class="proj-link" href="https://github.com/nethra0912/Odd_One_-Out_-Game_Using_Python" target="_blank">View on GitHub →</a>
+      </div>
+      <div class="proj-card">
+        <div class="proj-top"><span class="lang">Python</span><h3>Canteen Ordering System</h3><p>A real-life-inspired ordering app where users select food items and quantities, with an automatically calculated bill using loops and conditionals.</p></div>
+        <a class="proj-link" href="https://github.com/nethra0912/Canteen_ordering_System_using_python" target="_blank">View on GitHub →</a>
+      </div>
+      <div class="proj-card">
+        <div class="proj-top"><span class="lang">Python</span><h3>Music Playlist Manager</h3><p>Add, view, and remove songs from a playlist; play a random track and analyze ratings using core list operations.</p></div>
+        <a class="proj-link" href="https://github.com/nethra0912/Music-Playlist-Manager-Using-Python" target="_blank">View on GitHub →</a>
+      </div>
+      <div class="proj-card">
+        <div class="proj-top"><span class="lang">Python</span><h3>Student Report Generator</h3><p>CSV-backed student management system for adding, viewing, and searching records, with automated report generation.</p></div>
+        <a class="proj-link" href="https://github.com/nethra0912/Student-report-generator" target="_blank">View on GitHub →</a>
+      </div>
+      <div class="proj-card">
+        <div class="proj-top"><span class="lang">Python</span><h3>Word Guess Game</h3><p>A Hangman-style guessing game using random word selection, loop-driven gameplay, and attempt tracking.</p></div>
+        <a class="proj-link" href="https://github.com/nethra0912/Word-guess-game" target="_blank">View on GitHub →</a>
+      </div>
+      <div class="proj-card">
+        <div class="proj-top"><span class="lang">Python</span><h3>Dice Game — Player vs Computer</h3><p>A 5-round dice game against the computer, with randomized rolls and running score tracking.</p></div>
+        <a class="proj-link" href="https://github.com/nethra0912/Dice-game-Player-vs-Computer" target="_blank">View on GitHub →</a>
+      </div>
+    </div>
+    <div class="proj-more"><a class="btn btn-outline" href="https://github.com/nethra0912" target="_blank">See all repositories on GitHub</a></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div class="wrap">
+        <div class="eyebrow" style="color:var(--accent-soft);">Contact</div>
+        <h2>Let's build something together.</h2>
+        <p>Open to internships, collaborations, and conversations about AI, data, and full-stack development.</p>
+        <div class="contact-grid">
+          <div class="contact-item"><span class="label">Email</span><a href="mailto:nethra.s091207@gmail.com">nethra.s091207@gmail.com</a></div>
+          <div class="contact-item"><span class="label">GitHub</span><a href="https://github.com/nethra0912" target="_blank">github.com/nethra0912</a></div>
+          <div class="contact-item"><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/nethra-s-094772380" target="_blank">linkedin.com/in/nethra-s</a></div>
+          <div class="contact-item"><span class="label">Location</span><a href="#">Nanganallur, Chennai</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 NETHRA S</p>
+    <p>DESIGNED &amp; BUILT WITH CARE</p>
+  </div>
+</footer>
+
+<script>
+  // nav scroll state
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // constellation network in hero
+  (function(){
+    const svg = document.getElementById('constellation');
+    const ns = "http://www.w3.org/2000/svg";
+    const W = 1000, H = 700;
+    const count = 34;
+    const pts = [];
+    for(let i=0;i<count;i++){
+      pts.push({ x: Math.random()*W, y: Math.random()*H, vx:(Math.random()-0.5)*0.15, vy:(Math.random()-0.5)*0.15 });
+    }
+    const lineGroup = document.createElementNS(ns,'g');
+    const dotGroup = document.createElementNS(ns,'g');
+    svg.appendChild(lineGroup);
+    svg.appendChild(dotGroup);
+
+    const dots = pts.map(p=>{
+      const c = document.createElementNS(ns,'circle');
+      c.setAttribute('r', 2.2);
+      c.setAttribute('fill', '#B8862F');
+      c.setAttribute('opacity', 0.55);
+      dotGroup.appendChild(c);
+      return c;
+    });
+
+    function dist(a,b){ return Math.hypot(a.x-b.x, a.y-b.y); }
+
+    function render(){
+      pts.forEach(p=>{
+        p.x += p.vx; p.y += p.vy;
+        if(p.x < 0 || p.x > W) p.vx *= -1;
+        if(p.y < 0 || p.y > H) p.vy *= -1;
+      });
+      dots.forEach((c,i)=>{ c.setAttribute('cx', pts[i].x); c.setAttribute('cy', pts[i].y); });
+
+      let lines = '';
+      for(let i=0;i<pts.length;i++){
+        for(let j=i+1;j<pts.length;j++){
+          const d = dist(pts[i], pts[j]);
+          if(d < 130){
+            const op = (1 - d/130) * 0.35;
+            lines += `<line x1="${pts[i].x}" y1="${pts[i].y}" x2="${pts[j].x}" y2="${pts[j].y}" stroke="#1B1A3A" stroke-width="0.6" opacity="${op}"/>`;
+          }
+        }
+      }
+      lineGroup.innerHTML = lines;
+      requestAnimationFrame(render);
+    }
+    render();
+  })();
+
+  // resume download
+  document.getElementById('resumeBtn').addEventListener('click', function(e){
+    e.preventDefault();
+    alert('Your résumé PDF is shared alongside this portfolio in the chat — click the file to download it.');
+  });
+</script>
+
+</body>
+</html>
